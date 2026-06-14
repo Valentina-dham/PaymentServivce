@@ -1,0 +1,28 @@
+info:
+  name: Exception_InvalidCard
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: http://localhost:8081/api/payments/initiate
+  body:
+    type: json
+    data: |-
+      {
+        "cardNumber": "5412877828799833",
+        "cvv": "999",
+        "amount": 100.00,
+        "currency": "USD",
+        "merchantName": "Test",
+        "merchantCategory": "RETAIL",
+        "merchantCountry": "US",
+        "description": "Wrong CVV test"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

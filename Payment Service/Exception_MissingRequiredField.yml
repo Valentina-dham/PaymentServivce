@@ -1,0 +1,28 @@
+info:
+  name: Exception_MissingRequiredField
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: http://localhost:8081/api/payments/initiate
+  body:
+    type: json
+    data: |-
+      {
+        "cardNumber": "9999999999999999",
+        "cvv": "000",
+        "amount": 100.00,
+        "currency": "USD",
+        "merchantName": "Test",
+        "merchantCategory": "RETAIL",
+        "merchantCountry": "US",
+        "description": "Test bad card"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

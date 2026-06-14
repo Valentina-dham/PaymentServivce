@@ -1,0 +1,28 @@
+info:
+  name: Exception_InsufficientFund
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: http://localhost:8081/api/payments/initiate
+  body:
+    type: json
+    data: |-
+      {
+        "cardNumber": "5412877828799833",
+        "cvv": "805",
+        "amount": 999999.00,
+        "currency": "USD",
+        "merchantName": "Test",
+        "merchantCategory": "RETAIL",
+        "merchantCountry": "US",
+        "description": "Overdraft test"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
